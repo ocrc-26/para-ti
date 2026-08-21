@@ -1,0 +1,172 @@
+/* RESET & BASE */
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+  user-select: none;
+  -webkit-tap-highlight-color: transparent;
+}
+
+body, html {
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  /* Fondo Galaxia con imagen de nebulosa + degradado nocturno */
+  background: 
+    linear-gradient(to bottom, rgba(10, 5, 25, 0.75), rgba(5, 2, 12, 0.85)),
+    url('https://images.unsplash.com/photo-1506703719100-a0f3a48c0f86?q=80&w=1200&auto=format&fit=crop') center/cover no-repeat;
+  font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+  color: #ffffff;
+}
+
+/* CANVAS Y INTERACCIÓN TOUCH */
+#canvas-bg {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 1;
+  pointer-events: none;
+}
+
+.tap-heart {
+  position: absolute;
+  font-size: 22px;
+  pointer-events: none;
+  animation: floatUp 1.2s ease-out forwards;
+  z-index: 999;
+}
+
+@keyframes floatUp {
+  0% {
+    opacity: 1;
+    transform: translate(-50%, -50%) scale(0.5);
+  }
+  100% {
+    opacity: 0;
+    transform: translate(-50%, -100px) scale(1.5);
+  }
+}
+
+/* CONTENEDOR Y ESCENAS */
+.scene-container {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  z-index: 2;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+  padding: 20px;
+}
+
+.scene {
+  position: absolute;
+  width: 100%;
+  max-width: 480px;
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity 1.2s ease-in-out, transform 1.2s ease-in-out;
+  transform: scale(0.95);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+}
+
+.scene.active {
+  opacity: 1;
+  visibility: visible;
+  transform: scale(1);
+}
+
+/* TIPOGRAFÍA */
+p {
+  font-size: 1.2rem;
+  line-height: 1.6;
+  font-weight: 300;
+  margin-bottom: 15px;
+  text-shadow: 0 2px 10px rgba(0,0,0,0.9);
+  transition: opacity 0.8s ease, transform 0.8s ease;
+}
+
+h1 {
+  font-size: 2.1rem;
+  font-weight: 700;
+  letter-spacing: 2px;
+  margin: 8px 0;
+  text-shadow: 0 2px 15px rgba(255, 255, 255, 0.4);
+}
+
+.highlight {
+  color: #ff4b6e;
+  font-weight: 600;
+}
+
+/* BOTONES */
+.btn-main {
+  margin-top: 25px;
+  padding: 15px 32px;
+  font-size: 1.1rem;
+  font-weight: 600;
+  color: #fff;
+  background: linear-gradient(135deg, #ff4b6e, #ff2a55);
+  border: none;
+  border-radius: 50px;
+  box-shadow: 0 4px 20px rgba(255, 75, 110, 0.5);
+  cursor: pointer;
+  outline: none;
+  animation: pulse 2s infinite;
+}
+
+@keyframes pulse {
+  0% { transform: scale(1); box-shadow: 0 4px 20px rgba(255, 75, 110, 0.5); }
+  50% { transform: scale(1.05); box-shadow: 0 4px 30px rgba(255, 75, 110, 0.8); }
+  100% { transform: scale(1); box-shadow: 0 4px 20px rgba(255, 75, 110, 0.5); }
+}
+
+/* FOTOS Y MARCOS CINEMATOGRÁFICOS */
+.photo-frame {
+  width: 250px;
+  height: 330px;
+  border-radius: 16px;
+  overflow: hidden;
+  margin: 18px 0;
+  box-shadow: 0 10px 30px rgba(0,0,0,0.9);
+  border: 1px solid rgba(255,255,255,0.2);
+  position: relative;
+}
+
+.photo-frame img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 6s ease-out, filter 2.5s ease, opacity 0.8s ease;
+}
+
+.zoom-in img {
+  transform: scale(1.15);
+}
+
+.focus-in img {
+  filter: blur(12px);
+}
+
+.scene.active .focus-in img {
+  filter: blur(0px);
+  transform: scale(1.05);
+}
+
+/* EFECTOS DE TEXTO PROGRESIVO */
+.fade-item {
+  opacity: 0;
+  transform: translateY(15px);
+  transition: opacity 1s ease, transform 1s ease;
+}
+
+.fade-item.show {
+  opacity: 1;
+  transform: translateY(0);
+}
